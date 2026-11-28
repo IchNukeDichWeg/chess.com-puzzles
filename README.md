@@ -1,8 +1,14 @@
-# chess.com tactics puzzles
+# Free chess puzzles dataset: 952,898 chess.com tactics
 
-952,898 tactics puzzles from chess.com containing position, solution, rating,
-pass rate and solve-time stats for each one, in a JSON and a CSV format. You can
-find all of the puzzles on the release page to download as a .zip file.
+952,898 chess tactics puzzles from chess.com, free to download as JSON or CSV.
+Every puzzle has its position (FEN), the solution moves, a rating, the pass rate
+and the average solve time. Use it to practise at your rating, build a puzzle
+trainer, or as training data.
+
+**Download:** [latest release](https://github.com/IchNukeDichWeg/chess.com-puzzles/releases/latest)
+(`puzzles-json.zip` or `puzzles-csv.zip`). If you want to see the format first,
+`puzzles_sample.json` and `puzzles_sample_by_fen.csv` in this repo hold 1,000
+puzzles each.
 
 ## Why
 
@@ -64,6 +70,28 @@ Three things to know before parsing:
   you'd rather parse that instead.
 - The `pgn` field contains real newlines. Any proper CSV parser handles the
   quoting; `split("\n")` does not.
+
+## Loading it
+
+```python
+import json
+
+puzzles = json.load(open("puzzles.json"))   # dict keyed by id, as a string
+p = puzzles["1322993"]
+print(p["initialFen"], p["rating"], p["passRate"])
+```
+
+The JSON is about 1 GB, so loading it whole needs a lot of memory. The CSV can
+be streamed a row at a time instead:
+
+```python
+import csv
+
+with open("puzzles_by_fen.csv", newline="") as f:
+    for row in csv.DictReader(f):
+        if 1500 <= int(row["rating"]) < 1600:
+            print(row["initialFen"], row["tcnMoveList"])
+```
 
 ## Decoding TCN
 
@@ -131,3 +159,9 @@ Ratings run from 100 to 4410, but the highest handful are freshly generated
 puzzles with few or no attempts yet, so those numbers are provisional. The
 hardest puzzle that plenty of people have actually tried is rated 3935. If you
 want only settled ratings, filter on `attemptCount`.
+
+## Related
+
+- Daily puzzles: [samuraitruong/chess.com-daily-puzzle](https://github.com/samuraitruong/chess.com-daily-puzzle)
+- Lichess puzzles: Lichess publishes its own open puzzle database at
+  [database.lichess.org](https://database.lichess.org/#puzzles)
