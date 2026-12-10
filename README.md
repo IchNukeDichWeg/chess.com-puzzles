@@ -1,8 +1,8 @@
-# Free chess puzzles dataset: 952,898 chess.com tactics
+# Free chess puzzles dataset: 1,209,465 chess.com tactics
 
-952,898 chess tactics puzzles from chess.com, free to download as JSON or CSV.
-Every puzzle has its position (FEN), the solution moves, a rating, the pass rate
-and the average solve time. Use it to practise at your rating, build a puzzle
+1,209,465 chess tactics puzzles from chess.com, free to download as JSON or CSV.
+Every puzzle has its position (FEN), the solution moves, a rating and a pass
+rate, and 79% also have the average solve time. Use it to practise at your rating, build a puzzle
 trainer, or as training data.
 
 **Download:** [latest release](https://github.com/IchNukeDichWeg/chess.com-puzzles/releases/latest)
@@ -28,11 +28,11 @@ Same content in two shapes:
 
 | file | size | keyed by |
 |---|---|---|
-| `puzzles.json` | ~1.05 GB | puzzle id |
-| `puzzles_by_fen.csv` | ~770 MB | position (`fen3`) |
+| `puzzles.json` | ~1.30 GB | puzzle id |
+| `puzzles_by_fen.csv` | ~967 MB | position (`fen3`) |
 
-Each is zipped in the release: `puzzles-json.zip` (~244 MB) and
-`puzzles-csv.zip` (~220 MB).
+Each is zipped in the release: `puzzles-json.zip` (~297 MB) and
+`puzzles-csv.zip` (~268 MB).
 
 CSV columns:
 
@@ -59,6 +59,11 @@ A JSON entry looks like this:
 }
 ```
 
+The 256,567 puzzles added in v3 come from Puzzle Rush, which sends less data.
+They have no `averageSeconds`, `gameLiveId` or `gameId`. Their `passRate` is
+not comparable with the older puzzles: for the same puzzle, Puzzle Rush usually
+reports a higher value.
+
 Three things to know before parsing:
 
 - `fen3` is the first three fields of a FEN: the board, side to move, and
@@ -81,7 +86,7 @@ p = puzzles["1322993"]
 print(p["initialFen"], p["rating"], p["passRate"])
 ```
 
-The JSON is about 1 GB, so loading it whole needs a lot of memory. The CSV can
+The JSON is about 1.3 GB, so loading it whole needs a lot of memory. The CSV can
 be streamed a row at a time instead:
 
 ```python
@@ -129,35 +134,35 @@ reply, and so on. Feed them to any board library (python-chess, chess.js) from
 ## Ratings
 
 ```
-  100-299   #####                                           28,472
-  300-499   #####                                           26,713
-  500-699   #######                                         34,909
-  700-899   ##############                                  74,795
-  900-1099  ##################################            183,393
- 1100-1299  ############################################## 246,645
- 1300-1499  #######################                        121,833
- 1500-1699  ##############                                  74,279
- 1700-1899  ##########                                      52,386
- 1900-2099  #########                                       48,157
- 2100-2299  #####                                           27,856
- 2300-2499  ###                                             13,968
- 2500-2699  ##                                               8,517
- 2700-2899  #                                                7,045
- 2900-3099  #                                                2,674
- 3100-3299  #                                                  849
- 3300-3499  #                                                  300
- 3500-3699  #                                                   87
- 3700-4699  #                                                   20
+  100-299  ####                                            29,525
+  300-499  #####                                           31,112
+  500-699  #######                                         45,275
+  700-899  ##############                                  90,662
+ 900-1099  ##################################             227,635
+ 1100-1299  ############################################## 306,044
+ 1300-1499  #########################                      163,009
+ 1500-1699  ###############                                 98,802
+ 1700-1899  ##########                                      69,092
+ 1900-2099  #########                                       60,864
+ 2100-2299  #####                                           36,359
+ 2300-2499  ###                                             19,718
+ 2500-2699  ##                                              12,839
+ 2700-2899  ##                                              11,630
+ 2900-3099  #                                                3,943
+ 3100-3299  #                                                1,653
+ 3300-3499  #                                                  792
+ 3500-3699  #                                                  326
+ 3700-5047  #                                                  185
 ```
 
-952,898 puzzles, median 1206. Half of them are rated below 1200 and 97% below
+1,209,465 puzzles, median 1220. About half of them are rated below 1200 and 97% below
 2400, which is where most players are, so that's where the puzzles pile up.
 Ratings shift as more people attempt a puzzle, so these are a snapshot from
-September 2026.
+December 2026.
 
-Ratings run from 100 to 4410, but the highest handful are freshly generated
+Ratings run from 100 to 5047, but the highest handful are freshly generated
 puzzles with few or no attempts yet, so those numbers are provisional. The
-hardest puzzle that plenty of people have actually tried is rated 3935. If you
+hardest puzzle with at least 100 attempts is rated 4600. If you
 want only settled ratings, filter on `attemptCount`.
 
 ## Related
